@@ -1,51 +1,45 @@
-# BengaluruResilience AI
+# BLR Resilience AI
 
-## Real-Time Extreme Weather Intelligence for Bengaluru
+> **See Bengaluru before Bengaluru feels it.**
 
-**Built & Maintained by:** Thrilok M  
-**Project Type:** NNDL + SDG 11 + SDG 13  
-**Domain:** Bengaluru urban extreme-weather prediction  
+A real-time urban resilience intelligence platform for detecting, understanding, and forecasting resilience risks across Bengaluru.
 
----
-
-## 🌍 Problem Statement
-Urban flooding and extreme weather events pose significant risks to Bengaluru's infrastructure and citizens. This research prototype leverages multivariate neural sequence models to forecast extreme rainfall risk, aligning with **SDG 11 (Sustainable Cities)** and **SDG 13 (Climate Action)**.
-
-> **DISCLAIMER:** This is a research/educational prototype and not an official emergency-warning system. Do not use for critical life-safety decisions.
+## 🌍 Platform Overview
+This system serves as an operational intelligence command center for urban resilience. It is capable of simulating data ingestion, transforming it into meaningful resilience indicators, detecting emerging risks (flood, traffic, AQI), visualizing them geographically, and providing explainable AI-driven insights.
 
 ## 🏗️ Architecture
-The system consists of:
-1. **Data Pipeline**: Ingests historical weather data from Open-Meteo.
-2. **ML Pipeline**: Trains and evaluates Persistence, MLP, LSTM, GRU, CNN-LSTM, and Transformer models.
-3. **Backend**: FastAPI providing real-time inference and data fetching.
-4. **Frontend**: Next.js dashboard with MapLibre, Recharts, and shadcn/ui.
-5. **Deployment**: Dockerized services using `docker-compose`.
+The platform is built using a modern decoupled architecture:
+1. **Frontend:** Next.js (App Router), Tailwind CSS v4, React-Map-GL (MapLibre), Recharts, Lucide Icons. Features a "Dark Intelligence Mode" theme.
+2. **Backend:** FastAPI offering modular endpoints (`/risk`, `/alerts`, `/forecast`, `/insights`, `/sources`).
+3. **Data/ML Pipeline:** (Demo Mode) The current prototype uses deterministic synthetic data to simulate real-time operations, enabling seamless demonstrations without requiring live external API keys.
 
 ## 🚀 Getting Started
 
-### Local Development
-1. **Backend**:
-   ```bash
-   cd backend
-   python -m venv venv && source venv/bin/activate
-   pip install -r requirements.txt
-   uvicorn app.main:app --reload
-   ```
+### Local Development (Frontend)
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Access the command center at `http://localhost:3000`.
 
-2. **Frontend**:
-   ```bash
-   cd frontend
-   npm install
-   npm run dev
-   ```
+### Local Development (Backend)
+```bash
+cd backend
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+API runs on `http://localhost:8000`.
 
 ### Docker Deployment
 ```bash
 docker-compose up --build
 ```
 
-## 🔬 Model Comparison
-The models are evaluated on RMSE, F1-Score, and PR-AUC. The LSTM architecture has been currently promoted as the active prototype. See `docs/MODEL_BASELINE_REPORT.md` for full metrics.
+## 📊 Methodology
+The core of the Resilience AI platform is a unified risk engine that produces localized risk scores for various urban threats. Every risk output contains an explicit confidence interval.
 
 ## 📝 License
 MIT License

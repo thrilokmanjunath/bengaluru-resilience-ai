@@ -2,7 +2,13 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from datetime import datetime
 
-app = FastAPI(title="BengaluruResilience AI", version="1.0.0")
+from app.api.v1 import risk, alerts, forecast, insights, sources
+
+app = FastAPI(
+    title="Bengaluru Resilience AI Command Center",
+    version="1.0.0",
+    description="Real-time urban resilience intelligence platform (Demo Mode)"
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -12,39 +18,18 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-@app.get("/health")
+app.include_router(risk.router, prefix="/api/v1")
+app.include_router(alerts.router, prefix="/api/v1")
+app.include_router(forecast.router, prefix="/api/v1")
+app.include_router(insights.router, prefix="/api/v1")
+app.include_router(sources.router, prefix="/api/v1")
+
+@app.get("/api/v1/health")
 def health_check():
-    return {"status": "ok", "timestamp": datetime.utcnow().isoformat()}
-
-@app.get("/api/v1/meta")
-def get_meta():
     return {
-        "model_name": "LSTM",
-        "model_version": "v1.0",
-        "data_source": "Open-Meteo"
-    }
-
-@app.get("/api/v1/predictions/latest")
-def get_latest_prediction():
-    # Return a mocked deterministic prediction for DEMO_MODE/prototype
-    return {
-        "prediction_id": "pred-001",
-        "generated_at": datetime.utcnow().isoformat(),
-        "valid_from": datetime.utcnow().isoformat(),
-        "valid_to": datetime.utcnow().isoformat(),
-        "location": "Bengaluru",
-        "latitude": 12.9716,
-        "longitude": 77.5946,
-        "model_name": "LSTM",
-        "model_version": "v1.0",
-        "data_source": "Open-Meteo",
-        "data_timestamp": datetime.utcnow().isoformat(),
-        "horizon": 24,
-        "probability": 0.35,
-        "risk_level": "NORMAL",
-        "predicted_precipitation": 12.5,
-        "units": "mm",
-        "warning": "This is a research/educational prototype and not an official emergency-warning system."
+        "status": "ok", 
+        "mode": "DEMO_MODE",
+        "timestamp": datetime.utcnow().isoformat()
     }
 
 if __name__ == "__main__":
